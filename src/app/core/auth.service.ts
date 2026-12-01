@@ -55,7 +55,7 @@ export class AuthService {
   logout() { localStorage.removeItem(this.key); this.current.next(null); }
   private save(source: Observable<AuthResponse>): Observable<AuthResponse> { return source.pipe(tap(v => { this.syncCardTheme(v.user);localStorage.setItem(this.key, JSON.stringify(v)); this.current.next(v); })); }
   private storeUser(user: AuthUser) { const value=this.current.value;this.syncCardTheme(user); if(value){const updated={...value,user};localStorage.setItem(this.key,JSON.stringify(updated));this.current.next(updated);} }
-  private syncCardTheme(user:AuthUser){if(user.cardTheme==='gold'||user.cardTheme==='noel'){localStorage.setItem('fafap.card.theme',user.cardTheme);localStorage.setItem('fafap.card.theme.v2','1');}else if(user.cardTheme==='normal'){if(localStorage.getItem('fafap.card.theme.v2')!=='1')localStorage.setItem('fafap.card.theme','noel');localStorage.setItem('fafap.card.theme.v2','1');}}
+  private syncCardTheme(user:AuthUser){if(user.cardTheme==='gold'||user.cardTheme==='noel'){localStorage.setItem('fafap.card.theme',user.cardTheme);localStorage.setItem('fafap.card.theme.v3','1');}else if(user.cardTheme==='normal'){if(localStorage.getItem('fafap.card.theme.choice.v3')!=='1')localStorage.setItem('fafap.card.theme','noel');localStorage.setItem('fafap.card.theme.v3','1');}}
   private optimizeAvatarPhoto(photo: File): Promise<File> {
     const maxDimension = 1024;
     const maxBytes = 800 * 1024;
