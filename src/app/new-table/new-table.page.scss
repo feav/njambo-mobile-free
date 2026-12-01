@@ -1,5 +1,5 @@
 :host { color:#fff; }
-ion-content { --background:#020806 url('../../assets/images/backgrounds/new-table-bg-v2.webp') center top / cover fixed no-repeat; }
+ion-content { --background:#020806 url('../../assets/images/themes/noel/background/new-table-bg-v2.webp') center top / cover fixed no-repeat; }
 .new-table-shell { width:min(1180px,100%); min-height:100%; margin:auto; padding:22px 24px 30px; color:#fff; display:grid; gap:20px; }
 .creation-progress { width:min(720px,100%);margin:0 auto;padding:10px 18px;border:1px solid rgba(173,211,88,.18);border-radius:18px;background:rgba(3,15,9,.78);display:flex;justify-content:center;gap:0; }
 .creation-progress span { position:relative;min-width:110px;display:grid;place-items:center;gap:5px;color:rgba(255,255,255,.38); }

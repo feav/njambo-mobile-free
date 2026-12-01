@@ -45,7 +45,8 @@
                 <div class="card-theme-setting">
                     <span><strong>Jeu de cartes</strong><small>Choisis le design utilisé dans FapFap, Président (Trou du cul) et Cochon Gratté.</small></span>
                     <div class="card-theme-options">
-                        <button type="button" [class.selected]="cardTheme==='normal'" (click)="cardTheme='normal'"><img src="assets/images/card-themes/normal/AS.webp" alt="Carte normale"><b>Normal</b><i *ngIf="cardTheme==='normal'">✓</i></button>
+                        <button type="button" [class.selected]="cardTheme==='noel'" (click)="cardTheme='noel'"><img src="assets/images/themes/noel/card/AH.webp" alt="Carte de Noël"><b>Noël</b><i *ngIf="cardTheme==='noel'">✓</i></button>
+                        <button type="button" [class.selected]="cardTheme==='normal'" (click)="cardTheme='normal'"><img src="assets/images/card-themes/normal/AS.webp" alt="Carte classique"><b>Classique</b><i *ngIf="cardTheme==='normal'">✓</i></button>
                         <button type="button" [class.selected]="cardTheme==='gold'" (click)="cardTheme='gold'"><img src="assets/images/card-themes/gold/AS.webp" alt="Carte Gold"><b>Gold</b><i *ngIf="cardTheme==='gold'">✓</i></button>
                     </div>
                 </div>

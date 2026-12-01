@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, finalize, from, shareReplay, switchMap, tap, throwError } from 'rxjs';
 import { environment } from '../../environments/environment';
 
-export interface AuthUser { id: string; username: string; email: string; userType: 'HUMAN' | 'AUTOMATIC'; status: string; emailVerified?: boolean; avatarUrl?: string; cardTheme?: 'normal'|'gold'; phoneNumber?: string; sex?: 'HOMME'|'FEMME'|'NON_DECLARE'; birthdate?: string; createdAt?: string; }
+export interface AuthUser { id: string; username: string; email: string; userType: 'HUMAN' | 'AUTOMATIC'; status: string; emailVerified?: boolean; avatarUrl?: string; cardTheme?: 'normal'|'gold'|'noel'; phoneNumber?: string; sex?: 'HOMME'|'FEMME'|'NON_DECLARE'; birthdate?: string; createdAt?: string; }
 export interface AuthResponse { tokens: { accessToken: string; refreshToken: string; expiresIn: number }; user: AuthUser; }
 
 @Injectable({ providedIn: 'root' })
@@ -55,7 +55,7 @@ export class AuthService {
   logout() { localStorage.removeItem(this.key); this.current.next(null); }
   private save(source: Observable<AuthResponse>): Observable<AuthResponse> { return source.pipe(tap(v => { this.syncCardTheme(v.user);localStorage.setItem(this.key, JSON.stringify(v)); this.current.next(v); })); }
   private storeUser(user: AuthUser) { const value=this.current.value;this.syncCardTheme(user); if(value){const updated={...value,user};localStorage.setItem(this.key,JSON.stringify(updated));this.current.next(updated);} }
-  private syncCardTheme(user:AuthUser){if(user.cardTheme==='normal'||user.cardTheme==='gold')localStorage.setItem('fafap.card.theme',user.cardTheme);}
+  private syncCardTheme(user:AuthUser){if(user.cardTheme==='gold'||user.cardTheme==='noel'){localStorage.setItem('fafap.card.theme',user.cardTheme);localStorage.setItem('fafap.card.theme.v2','1');}else if(user.cardTheme==='normal'){if(localStorage.getItem('fafap.card.theme.v2')!=='1')localStorage.setItem('fafap.card.theme','noel');localStorage.setItem('fafap.card.theme.v2','1');}}
   private optimizeAvatarPhoto(photo: File): Promise<File> {
     const maxDimension = 1024;
     const maxBytes = 800 * 1024;

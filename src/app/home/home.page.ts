@@ -43,11 +43,11 @@ export class HomePage implements OnInit {
     friends: FriendRow[] = [];
 
     quickActions = [
-        { label: 'Défis & primes', subtitle: 'Relève les défis', cta: 'Gagner', image: '../../assets/images/home/quick-actions/defis.png', route: '/challenges', tone: 'gold' },
-        { label: 'Championnats', subtitle: 'Compétitions en cours', cta: 'Reprendre', image: '../../assets/images/home/quick-actions/tournois.png', route: '/championships', tone: 'gold' },
-        { label: 'Arène Royale', subtitle: 'Réserve et duels en continu', cta: 'Entrer', image: '../../assets/images/home/quick-actions/tournois.png', route: '/arenas', tone: 'gold' },
-        { label: 'Campagne', subtitle: 'Continue ton parcours', cta: 'Continuer', image: '../../assets/images/home/quick-actions/missions.png', route: '/campaign', tone: 'purple' },
-        { label: 'Classement', subtitle: 'Découvre ta position', cta: 'Voir', image: '../../assets/images/home/quick-actions/classement.png', route: '/leaderboard', tone: 'cyan' },
+        { label: 'Défis & primes', subtitle: 'Relève les défis', cta: 'Gagner', image: '../../assets/images/themes/noel/home/quick-actions/defis.png', route: '/challenges', tone: 'gold' },
+        { label: 'Championnats', subtitle: 'Compétitions en cours', cta: 'Reprendre', image: '../../assets/images/themes/noel/home/quick-actions/tournois.png', route: '/championships', tone: 'gold' },
+        { label: 'Arène Royale', subtitle: 'Réserve et duels en continu', cta: 'Entrer', image: '../../assets/images/themes/noel/home/quick-actions/tournois.png', route: '/arenas', tone: 'gold' },
+        { label: 'Campagne', subtitle: 'Continue ton parcours', cta: 'Continuer', image: '../../assets/images/themes/noel/home/quick-actions/missions.png', route: '/campaign', tone: 'purple' },
+        { label: 'Classement', subtitle: 'Découvre ta position', cta: 'Voir', image: '../../assets/images/themes/noel/home/quick-actions/classement.png', route: '/leaderboard', tone: 'cyan' },
     ];
 
     recentTables: RecentTable[] = [];
@@ -56,17 +56,17 @@ export class HomePage implements OnInit {
         {
             title: 'Triple Kora',
             description: 'Plus tu enchaînes,\nplus tu gagnes !',
-            background: '../../assets/images/home/savoirplus.webp',
+            background: '../../assets/images/themes/noel/home/noel-card-collection.webp',
         },
         {
             title: 'Tables Live',
             description: 'Affronte les meilleurs\nen temps réel !',
-            background: '../../assets/images/home/feature-cards/tables-live.webp',
+            background: '../../assets/images/themes/noel/home/feature-cards/tables-live.webp',
         },
         {
             title: 'Partie rapide',
             description: 'Une table, des joueurs,\nla partie commence !',
-            background: '../../assets/images/home/feature-cards/partie-rapide.webp',
+            background: '../../assets/images/themes/noel/home/feature-cards/partie-rapide.webp',
         },
     ];
 
@@ -148,7 +148,7 @@ export class HomePage implements OnInit {
             status,
             statusClass: game.status === 'CANCELLED' ? 'cancelled' : won ? 'victory' : 'defeat',
             amount: `${game.stakeAmount.toLocaleString('fr-FR')} JETONS`,
-            image: `../../assets/images/home/recent-games/${images[this.hash(game.gameId) % images.length]}`,
+            image: `../../assets/images/themes/noel/home/recent-games/${images[this.hash(game.gameId) % images.length]}`,
             players: game.players.slice(0, 3).map(player => player.avatarUrl),
             extraPlayers: Math.max(0, game.players.length - 3)
         };

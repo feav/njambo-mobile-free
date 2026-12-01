@@ -54,11 +54,11 @@ ion-content{--background:#100b19}.uno-board{min-height:100%;padding:max(12px,env
 @media(max-width:700px){.uno-board .avatar-ring{width:60px;height:60px}}
 
 /* Plateau visuel commun à tous les jeux Njambo. */
-ion-content{--background:url('../../assets/images/backgrounds/game-board-new-design.webp') center center/cover no-repeat,#04100a}
+ion-content{--background:url('../../assets/images/themes/noel/background/game-board-new-design.webp') center center/cover no-repeat,#04100a}
 .uno-board{background:radial-gradient(ellipse at center,rgba(70,35,96,.28) 0,rgba(16,9,25,.12) 66%)}
 .uno-board{position:relative}.uno-board app-game-stake-info{position:absolute;z-index:8;top:max(54px,calc(env(safe-area-inset-top) + 44px));left:14px;translate:0 0;max-width:calc(100% - 28px)}
 @media(max-width:700px){.uno-board app-game-stake-info{left:8px;max-width:calc(100% - 16px)}}
-@media(orientation:landscape){ion-content{--background:url('../../assets/images/backgrounds/game-board-inclined-landscape.webp') center center/cover no-repeat,#04100a}}
+@media(orientation:landscape){ion-content{--background:url('../../assets/images/themes/noel/background/game-board-inclined-landscape.webp') center center/cover no-repeat,#04100a}}
 .spectator-badge{display:flex;align-items:center;gap:4px;padding:4px 9px;border:1px solid rgba(121,255,50,.35);border-radius:999px;background:rgba(47,125,18,.35);color:#aaff62;font-size:.62rem;font-weight:800}
 .spectator-banner{margin:8px 12px 0;padding:8px 12px;border:1px solid rgba(121,255,50,.3);border-radius:12px;background:rgba(6,24,13,.7);color:#aaff62;display:flex;align-items:center;gap:7px;font-size:.68rem;font-weight:700}
 .table.spectating{width:min(100%,900px);margin-inline:auto;min-height:calc(100dvh - 126px)}

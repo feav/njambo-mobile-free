@@ -26,7 +26,7 @@ export class SettingsPage implements OnInit {
     musicEnabled: boolean = true;
     autoSortEnabled: boolean = true;
     language: string = "fr";
-    cardTheme: CardTheme = 'normal';
+    cardTheme: CardTheme = 'noel';
 
     saving = false;
     constructor(private router: Router, private auth: AuthService, public cards: CardThemeService, private toast:ToastController,private push:WebPushService) { }
@@ -37,7 +37,7 @@ export class SettingsPage implements OnInit {
         this.autoSortEnabled = localStorage.getItem('fafap.auto.sort.enabled') !== 'false';
         this.cardTheme = this.cards.current;
         void this.push.enabled().then(enabled=>{if(enabled)this.notifications=true;else if(this.push.permission==='denied')this.notifications=false;});
-        this.auth.user$.subscribe(session => {this.avatarUrl=session?.user.avatarUrl||this.avatarUrl;if(session?.user.cardTheme)this.cardTheme=session.user.cardTheme;});
+        this.auth.user$.subscribe(session => {this.avatarUrl=session?.user.avatarUrl||this.avatarUrl;if(session?.user.cardTheme==='gold')this.cardTheme='gold';else if(session?.user.cardTheme)this.cardTheme=this.cards.current;});
     }
     
     goToSettingsPage(){
@@ -60,7 +60,7 @@ export class SettingsPage implements OnInit {
         this.musicEnabled = true;
         this.autoSortEnabled = true;
         this.language = 'fr';
-        this.cardTheme = 'normal';
+        this.cardTheme = 'noel';
     }
 
     async saveSettings() {
@@ -70,7 +70,7 @@ export class SettingsPage implements OnInit {
         localStorage.setItem('fafap.auto.sort.enabled', String(this.autoSortEnabled));
         this.cards.current = this.cardTheme;
         this.saving=true;
-        try{await this.push.setEnabled(this.notifications);await firstValueFrom(this.auth.updateCardTheme(this.cardTheme));const toast=await this.toast.create({message:'Paramètres enregistrés avec succès',duration:2200,position:'bottom',color:'success',icon:'checkmark-circle-outline'});await toast.present();}
+        try{await this.push.setEnabled(this.notifications);if(this.cardTheme!=='noel')await firstValueFrom(this.auth.updateCardTheme(this.cardTheme));const toast=await this.toast.create({message:'Paramètres enregistrés avec succès',duration:2200,position:'bottom',color:'success',icon:'checkmark-circle-outline'});await toast.present();}
         catch(error){this.notifications=await this.push.enabled();const message=error instanceof Error?error.message:'Impossible d’enregistrer les paramètres';const toast=await this.toast.create({message,duration:3200,position:'bottom',color:'danger'});await toast.present();}
         finally{this.saving=false;}
     }

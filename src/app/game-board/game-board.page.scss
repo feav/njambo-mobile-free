@@ -1,6 +1,6 @@
 ion-content {
     --background:
-        url('../../assets/images/backgrounds/game-board-new-design.webp') center center / cover no-repeat,
+        url('../../assets/images/themes/noel/background/game-board-new-design.webp') center center / cover no-repeat,
         #04100a;
 
     .game-shell {
@@ -1149,7 +1149,7 @@ ion-content {
 @media (orientation: landscape) {
     ion-content {
         --background:
-            url('../../assets/images/backgrounds/game-board-inclined-landscape.webp') center center /
+            url('../../assets/images/themes/noel/background/game-board-inclined-landscape.webp') center center /
             cover no-repeat,
             #04100a;
     }

@@ -54,7 +54,7 @@
 
 /* Use the exact FapFap board asset as the surface. The table itself is part
    of game-board-new-design.webp, so no second oval or alternate felt is drawn. */
-ion-content{--background:url('../../assets/images/backgrounds/game-board-new-design.webp') center center / cover no-repeat,#04100a}
+ion-content{--background:url('../../assets/images/themes/noel/background/game-board-new-design.webp') center center / cover no-repeat,#04100a}
 .tchia-fafap-shell{background:transparent}
 .tchia-fafap-shell .game-area{background:transparent}
 .tchia-fafap-shell .table-stage{inset:0;border:0;border-radius:0;overflow:visible;background:transparent!important;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
